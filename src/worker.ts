@@ -267,7 +267,7 @@ app.post('/api/chat', async (c) => {
           
           // Get transcription
           const transcriptionResponse = await ai.models.generateContent({
-            model: 'gemini-2.5-pro-preview-05-06',
+            model: 'gemini-2.5-flash',
             contents: transcriptionHistory,
             config: {
               tools: [{ googleSearch: {} }]
@@ -296,7 +296,7 @@ app.post('/api/chat', async (c) => {
 
         // Start main AI response stream
         const response = await ai.models.generateContentStream({
-          model: 'gemini-2.5-pro-preview-05-06',
+          model: 'gemini-2.5-flash',
           contents: conversationHistory,
           config: {
             tools: tools,
